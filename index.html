@@ -2,35 +2,52 @@
 <html lang="az">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Yusifə Dəstək - B-ALL Leykoz Mübarizə</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #feca57;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #ff6b6b, #feca57);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
         }
 
         body {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        /* Navbar */
+        /* ===== NAVBAR ===== */
         .navbar {
-            background: rgba(44, 62, 80, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(44, 62, 80, 0.98);
             backdrop-filter: blur(10px);
             padding: 1rem 5%;
-            position: fixed;
-            width: 100%;
-            top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
         }
 
         .nav-container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
@@ -38,9 +55,9 @@
         }
 
         .logo {
-            color: white;
             font-size: 1.8rem;
-            font-weight: bold;
+            font-weight: 800;
+            color: white;
             text-decoration: none;
             background: linear-gradient(135deg, #ff6b6b, #feca57);
             -webkit-background-clip: text;
@@ -50,175 +67,213 @@
         .nav-menu {
             display: flex;
             list-style: none;
-            gap: 2rem;
+            gap: 0.5rem;
         }
 
-        .nav-menu a {
+        .nav-link {
             color: white;
             text-decoration: none;
-            font-size: 1rem;
-            font-weight: 500;
+            padding: 0.7rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
             transition: all 0.3s;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .nav-menu a:hover {
-            background: #ff6b6b;
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--gradient);
             transform: translateY(-2px);
         }
 
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 100px auto 20px;
-            padding: 20px;
+        .support-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
         }
 
-        /* Ana Səhifə */
-        .hero {
-            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+        .support-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+        }
+
+        .hamburger {
+            display: none;
+            width: 45px;
+            height: 45px;
+            background: var(--gradient);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 5px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .hamburger span::before,
+        .hamburger span::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .hamburger span::before { transform: translateY(-8px); }
+        .hamburger span::after { transform: translateY(8px); }
+
+        .hamburger.active span { background: transparent; }
+        .hamburger.active span::before { transform: rotate(45deg); }
+        .hamburger.active span::after { transform: rotate(-45deg); }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 2.5%;
+            width: 95%;
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            z-index: 999;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active { display: block; }
+
+        .mobile-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 1rem;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            transition: 0.3s;
+        }
+
+        .mobile-nav-link:hover {
+            background: var(--gradient);
             color: white;
-            padding: 4rem 2rem;
-            border-radius: 30px;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 120px auto 40px;
+            padding: 0 20px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, #4158D0, #C850C0, #FFCC70);
+            color: white;
+            padding: 4rem;
+            border-radius: 40px;
             text-align: center;
             margin-bottom: 3rem;
             box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-            position: relative;
-            overflow: hidden;
         }
 
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><circle cx="50" cy="50" r="40" fill="white"/></svg>');
-            animation: rotate 20s linear infinite;
-        }
+        .hero h1 { font-size: 4rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.3rem; max-width: 800px; margin: 0 auto; line-height: 1.8; }
 
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            position: relative;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            max-width: 800px;
-            margin: 0 auto;
-            line-height: 1.8;
-            position: relative;
-        }
-
-        /* Profil Bölməsi */
-        .profile-section {
+        /* ===== PROFIL SECTION ===== */
+        .profile-card {
             background: white;
-            border-radius: 30px;
+            border-radius: 40px;
             padding: 3rem;
-            margin: 3rem 0;
+            margin-bottom: 3rem;
             box-shadow: 0 20px 40px rgba(0,0,0,0.2);
         }
 
         .profile-header {
             display: flex;
             align-items: center;
-            gap: 3rem;
+            gap: 4rem;
             flex-wrap: wrap;
         }
 
         .profile-image {
-            width: 200px;
-            height: 200px;
+            width: 250px;
+            height: 250px;
             border-radius: 50%;
+            border: 5px solid var(--primary);
             object-fit: cover;
-            border: 5px solid #ff6b6b;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
 
         .profile-info {
             flex: 1;
         }
 
-        .profile-info h2 {
-            color: #2c3e50;
-            font-size: 2.5rem;
+        .profile-info h2 { font-size: 2.5rem; color: var(--dark); margin-bottom: 1rem; }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 0.8rem 1.5rem;
+            background: var(--light);
+            border-radius: 50px;
             margin-bottom: 1rem;
         }
 
-        .profile-info p {
-            color: #5f6368;
-            font-size: 1.2rem;
-            margin-bottom: 0.8rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .profile-badge {
-            background: #ffeaa7;
-            color: #d63031;
-            padding: 0.5rem 1rem;
+        .badge {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 2rem;
             border-radius: 50px;
             display: inline-block;
-            font-weight: 600;
+            font-weight: 700;
             margin-top: 1rem;
         }
 
-        /* Qalereya Bölməsi */
-        .gallery-section {
-            background: white;
-            border-radius: 30px;
-            padding: 3rem;
-            margin: 3rem 0;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
-
-        .gallery-section h2 {
-            color: #2c3e50;
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            text-align: center;
-            position: relative;
-        }
-
-        .gallery-section h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 4px;
-            background: linear-gradient(135deg, #ff6b6b, #feca57);
-            border-radius: 2px;
-        }
-
-        .gallery-grid {
+        /* ===== QRID SISTEMI ===== */
+        .grid-3 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
+            margin-bottom: 3rem;
         }
 
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* ===== QALEREYA ===== */
         .gallery-item {
-            background: #f8f9fa;
-            border-radius: 20px;
+            background: white;
+            border-radius: 25px;
             overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: 0.3s;
         }
 
-        .gallery-item:hover {
-            transform: translateY(-10px);
-        }
+        .gallery-item:hover { transform: translateY(-10px); }
 
         .gallery-item img {
             width: 100%;
@@ -229,150 +284,54 @@
         .gallery-item p {
             padding: 1.5rem;
             text-align: center;
-            font-weight: 500;
-            color: #2c3e50;
-        }
-
-        /* Sosial Media Bölməsi */
-        .social-section {
-            background: white;
-            border-radius: 30px;
-            padding: 3rem;
-            margin: 3rem 0;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-            text-align: center;
-        }
-
-        .social-section h2 {
-            color: #2c3e50;
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            position: relative;
-        }
-
-        .social-section h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 4px;
-            background: linear-gradient(135deg, #ff6b6b, #feca57);
-            border-radius: 2px;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-        }
-
-        .social-link {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.8rem;
-            text-decoration: none;
-            color: white;
-            padding: 1.5rem;
-            border-radius: 20px;
-            min-width: 200px;
-            transition: all 0.3s;
-        }
-
-        .social-link:hover {
-            transform: translateY(-10px) scale(1.05);
-            box-shadow: 0 20px 30px rgba(0,0,0,0.3);
-        }
-
-        .social-link i {
-            font-size: 3rem;
-        }
-
-        .social-link span {
-            font-size: 1.2rem;
             font-weight: 600;
         }
 
-        .social-link small {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        .instagram { 
-            background: linear-gradient(45deg, #f09433, #d62976, #962fbf, #4f5bd5); 
-        }
-        
-        .tiktok { 
-            background: #000000; 
-        }
-        
-        .whatsapp { 
-            background: #25D366; 
-        }
-        
-        .telefon { 
-            background: #3498db; 
-        }
-
-        /* Xəstəlik Haqqında Bölmə */
-        .disease-section {
-            background: white;
-            border-radius: 30px;
-            padding: 3rem;
-            margin: 3rem 0;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
-
-        .disease-section h2 {
-            color: #2c3e50;
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            text-align: center;
-            position: relative;
-        }
-
-        .disease-section h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 4px;
-            background: linear-gradient(135deg, #ff6b6b, #feca57);
-            border-radius: 2px;
-        }
-
-        .disease-info {
+        /* ===== SOSIAL MEDIA ===== */
+        .social-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
         }
 
-        .disease-card {
-            background: #f8f9fa;
-            border-radius: 20px;
+        .social-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
             padding: 2rem;
-            border-left: 5px solid #ff6b6b;
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-card:hover { transform: translateY(-10px) scale(1.05); }
+        .social-card i { font-size: 3rem; }
+        .social-card span { font-size: 1.3rem; font-weight: 700; }
+
+        .instagram { background: linear-gradient(45deg, #f09433, #d62976, #962fbf); }
+        .tiktok { background: #000000; }
+        .whatsapp { background: #25D366; }
+        .phone { background: #3498db; }
+
+        /* ===== XƏSTƏLIK KARTLARI ===== */
+        .disease-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2rem;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: 100%;
         }
 
         .disease-card h3 {
-            color: #2c3e50;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
             display: flex;
             align-items: center;
             gap: 10px;
-        }
-
-        .disease-card p {
-            color: #5f6368;
-            line-height: 1.8;
-            margin-bottom: 1rem;
         }
 
         .disease-list {
@@ -380,264 +339,168 @@
         }
 
         .disease-list li {
-            margin-bottom: 0.8rem;
+            margin-bottom: 1rem;
             padding-left: 1.5rem;
             position: relative;
         }
 
         .disease-list li::before {
-            content: '•';
-            color: #ff6b6b;
-            font-weight: bold;
+            content: '❤️';
             position: absolute;
             left: 0;
         }
 
-        /* Kart Məlumatları Bölməsi */
-        .card-section {
-            background: white;
-            padding: 3rem;
-            border-radius: 30px;
-            margin: 3rem 0;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
-
-        .card-section h2 {
-            color: #2c3e50;
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            text-align: center;
-            position: relative;
-        }
-
-        .card-section h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 4px;
-            background: linear-gradient(135deg, #ff6b6b, #feca57);
-            border-radius: 2px;
-        }
-
-        .card-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
+        /* ===== KREDIT KARTLARI ===== */
         .credit-card {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            border-radius: 20px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 25px;
             padding: 2rem;
             color: white;
-            box-shadow: 0 20px 30px rgba(0,0,0,0.3);
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
             cursor: pointer;
+            transition: 0.3s;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
-        .credit-card:hover {
-            transform: translateY(-10px) rotate(1deg);
-        }
-
-        .credit-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
-            animation: shine 3s infinite;
-        }
-
-        @keyframes shine {
-            0% { transform: translateX(-100%); }
-            20% { transform: translateX(100%); }
-            100% { transform: translateX(100%); }
-        }
+        .credit-card:hover { transform: translateY(-10px) rotate(2deg); }
 
         .card-chip {
             width: 50px;
             height: 40px;
             background: linear-gradient(135deg, #ffd700, #ffa500);
             border-radius: 8px;
-            margin-bottom: 2rem;
-            position: relative;
-        }
-
-        .card-chip::after {
-            content: '';
-            position: absolute;
-            top: 5px;
-            left: 5px;
-            right: 5px;
-            bottom: 5px;
-            border: 1px solid rgba(0,0,0,0.3);
-            border-radius: 4px;
+            margin-bottom: 1.5rem;
         }
 
         .card-number {
             font-size: 1.5rem;
-            letter-spacing: 3px;
-            margin-bottom: 1.5rem;
-            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            font-family: monospace;
+            margin-bottom: 1rem;
         }
 
-        .card-details {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .card-holder {
-            text-transform: uppercase;
-        }
-
-        .card-holder small {
-            display: block;
-            font-size: 0.7rem;
-            opacity: 0.8;
-        }
-
-        .card-logo {
-            position: absolute;
-            bottom: 20px;
-            right: 20px;
-            font-size: 2rem;
-            font-weight: bold;
-            opacity: 0.5;
-        }
-
-        /* Bank Məlumatları */
+        /* ===== BANK MƏLUMATLARI ===== */
         .bank-info {
-            background: #f8f9fa;
-            border-radius: 15px;
+            background: var(--light);
+            border-radius: 25px;
             padding: 2rem;
             margin-top: 2rem;
         }
 
-        .bank-info h3 {
-            color: #2c3e50;
-            margin-bottom: 1.5rem;
-            font-size: 1.8rem;
-        }
-
         .bank-item {
             background: white;
-            border-radius: 12px;
-            padding: 1rem;
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
             margin-bottom: 1rem;
-            border-left: 4px solid #ff6b6b;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 1rem;
+            border-left: 5px solid var(--primary);
         }
 
-        .bank-item strong {
-            color: #2c3e50;
-            min-width: 120px;
-        }
-
-        .bank-item span {
-            font-family: 'Courier New', monospace;
-            font-size: 1.1rem;
-            color: #34495e;
-            word-break: break-all;
-        }
+        .bank-item strong { min-width: 120px; color: var(--dark); }
+        .bank-item span { font-family: monospace; font-size: 1.1rem; word-break: break-all; }
 
         .copy-btn {
-            background: #ff6b6b;
+            background: var(--gradient);
             color: white;
             border: none;
             padding: 0.5rem 1.5rem;
             border-radius: 8px;
             cursor: pointer;
-            transition: all 0.3s;
             font-weight: 600;
+            transition: 0.3s;
         }
 
-        .copy-btn:hover {
-            background: #ff5252;
-            transform: scale(1.05);
-        }
+        .copy-btn:hover { transform: scale(1.05); }
+        .copy-btn.copied { background: #2ecc71; }
 
-        .copy-btn.copied {
-            background: #2ecc71;
-        }
-
-        /* Xəbər Bölməsi */
-        .news-section {
-            background: white;
-            border-radius: 30px;
-            padding: 3rem;
-            margin: 3rem 0;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
-
-        .news-section h2 {
-            color: #2c3e50;
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            text-align: center;
-            position: relative;
-        }
-
-        .news-section h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 4px;
-            background: linear-gradient(135deg, #ff6b6b, #feca57);
-            border-radius: 2px;
-        }
-
+        /* ===== XƏBƏRLƏR ===== */
         .news-card {
-            background: #f8f9fa;
-            border-radius: 20px;
-            padding: 2rem;
-            border-left: 5px solid #ff6b6b;
-        }
-
-        .news-card p {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            color: #34495e;
-            margin-bottom: 1rem;
+            background: var(--light);
+            border-radius: 25px;
+            padding: 2.5rem;
+            border-left: 8px solid var(--primary);
         }
 
         .news-date {
-            color: #ff6b6b;
-            font-weight: 600;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(255,107,107,0.1);
+            border-radius: 50px;
         }
 
-        /* Responsive */
+        .news-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .news-author {
+            margin-top: 1.5rem;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            background: rgba(0,0,0,0.2);
+            border-radius: 50px;
+        }
+
+        /* ===== RESPONSIV ===== */
+        @media (max-width: 1200px) {
+            .hero h1 { font-size: 3.5rem; }
+        }
+
+        @media (max-width: 992px) {
+            .nav-menu { display: none; }
+            .support-btn { display: none; }
+            .hamburger { display: flex; }
+            
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.2rem; }
+        }
+
         @media (max-width: 768px) {
-            .nav-menu {
-                display: none;
+            .hero {
+                padding: 3rem 1.5rem;
             }
             
-            .hero h1 {
-                font-size: 2.5rem;
-            }
+            .hero h1 { font-size: 2.5rem; }
             
             .profile-header {
                 flex-direction: column;
                 text-align: center;
+                gap: 2rem;
             }
             
-            .social-link {
-                min-width: 160px;
+            .profile-image {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .credit-card {
+                min-height: 200px;
+            }
+            
+            .card-number {
+                font-size: 1.2rem;
             }
             
             .bank-item {
@@ -645,128 +508,220 @@
                 text-align: center;
             }
         }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .hero {
+                padding: 2rem 1rem;
+            }
+            
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            
+            .profile-info h2 { font-size: 1.8rem; }
+            
+            .info-item {
+                flex-direction: column;
+                text-align: center;
+                padding: 1rem;
+            }
+            
+            .gallery-item img {
+                height: 250px;
+            }
+            
+            .social-card {
+                padding: 1.5rem;
+            }
+            
+            .social-card i { font-size: 2.5rem; }
+            .social-card span { font-size: 1.1rem; }
+            
+            .disease-card h3 { font-size: 1.5rem; }
+            
+            .card-number {
+                font-size: 1rem;
+                letter-spacing: 1px;
+            }
+            
+            .bank-item span {
+                font-size: 0.9rem;
+            }
+        }
     </style>
 </head>
 <body>
-    <!-- Navbar -->
+    <!-- NAVBAR -->
     <nav class="navbar">
         <div class="nav-container">
             <a href="#" class="logo">Yusifə Dəstək</a>
+            
             <ul class="nav-menu">
-                <li><a href="#home">Ana Səhifə</a></li>
-                <li><a href="#profile">Profil</a></li>
-                <li><a href="#gallery">Qalereya</a></li>
-                <li><a href="#social">Sosial Media</a></li>
-                <li><a href="#disease">Xəstəlik</a></li>
-                <li><a href="#cards">Kartlar</a></li>
-                <li><a href="#news">Xəbərlər</a></li>
+                <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Ana Səhifə</a></li>
+                <li><a href="#profile" class="nav-link"><i class="fas fa-user"></i> Profil</a></li>
+                <li><a href="#gallery" class="nav-link"><i class="fas fa-images"></i> Qalereya</a></li>
+                <li><a href="#social" class="nav-link"><i class="fas fa-share-alt"></i> Sosial</a></li>
+                <li><a href="#disease" class="nav-link"><i class="fas fa-hospital"></i> Xəstəlik</a></li>
+                <li><a href="#cards" class="nav-link"><i class="fas fa-credit-card"></i> Kartlar</a></li>
+                <li><a href="#news" class="nav-link"><i class="fas fa-newspaper"></i> Xəbərlər</a></li>
             </ul>
+
+            <button class="support-btn" onclick="window.location.href='#cards'">
+                <i class="fas fa-hand-holding-heart"></i> Dəstək Ol
+            </button>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+            </div>
         </div>
     </nav>
 
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" class="mobile-nav-link"><i class="fas fa-home"></i> Ana Səhifə</a>
+        <a href="#profile" class="mobile-nav-link"><i class="fas fa-user"></i> Profil</a>
+        <a href="#gallery" class="mobile-nav-link"><i class="fas fa-images"></i> Qalereya</a>
+        <a href="#social" class="mobile-nav-link"><i class="fas fa-share-alt"></i> Sosial Media</a>
+        <a href="#disease" class="mobile-nav-link"><i class="fas fa-hospital"></i> Xəstəlik</a>
+        <a href="#cards" class="mobile-nav-link"><i class="fas fa-credit-card"></i> Kartlar</a>
+        <a href="#news" class="mobile-nav-link"><i class="fas fa-newspaper"></i> Xəbərlər</a>
+        <a href="#cards" class="mobile-nav-link" style="background: linear-gradient(135deg, #ff6b6b, #feca57); color: white; margin-top: 1rem;">
+            <i class="fas fa-hand-holding-heart"></i> Dərhal Dəstək Ol
+        </a>
+    </div>
+
+    <!-- MAIN CONTENT -->
     <div class="container">
-        <!-- Ana Səhifə -->
+        <!-- HOME SECTION -->
         <section id="home" class="hero">
-            <h1> Yusifə Dəstək Ol</h1>
+            <h1>Yusifə Dəstək Ol</h1>
             <p>5 yaşlı Yusif Bağırzadə B-ALL kəskin leykozdan əziyyət çəkir. 2 aydır İstanbul Acıbadem Altunizade xəstəxanasında müalicə alır. Müalicə xərci 110.000 USD tələb olunur. Birlikdə Yusifə ümid olaq! 💙</p>
         </section>
 
-        <!-- Profil Bölməsi -->
-        <section id="profile" class="profile-section">
+        <!-- PROFILE SECTION -->
+        <section id="profile" class="profile-card">
             <div class="profile-header">
-                <img src="yusif.jpeg" alt="Yusif" class="profile-image">
+                <img src="yusif.jpeg" alt="Yusif" class="profile-image" onerror="this.src='https://via.placeholder.com/250'">
                 <div class="profile-info">
                     <h2>Bağırzadə Yusif Əhməd oğlu</h2>
-                    <p>📅 <strong>Doğum tarixi:</strong> 29 Yanvar 2021 (5 yaş)</p>
-                    <p>📍 <strong>Yaşadığı yer:</strong> Bakı, Azərbaycan / İstanbul, Türkiyə</p>
-                    <p>🏥 <strong>Diaqnoz:</strong> B-ALL (Kəskin limfoblastik leykoz)</p>
-                    <p>📆 <strong>Diaqnoz tarixi:</strong> 17 Noyabr 2025</p>
-                    <p>🏨 <strong>Xəstəxana:</strong> Acıbadem Altunizade Hospital, İstanbul</p>
-                    <p>💪 <strong>Müalicə:</strong> Kemoterapi + İlik köçürülməsi gözlənilir</p>
-                    <div class="profile-badge">🌟 2 aydır mübarizə aparır • 110.000 USD tələb olunur</div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <strong>Doğum:</strong> 29 Yanvar 2021 (5 yaş)
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <strong>Yaşayış:</strong> Bakı / İstanbul
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-hospital"></i>
+                        <strong>Diaqnoz:</strong> B-ALL (Kəskin limfoblastik leykoz)
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-calendar-check"></i>
+                        <strong>Diaqnoz tarixi:</strong> 17 Noyabr 2025
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-clinic-medical"></i>
+                        <strong>Xəstəxana:</strong> Acıbadem Altunizade, İstanbul
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-heartbeat"></i>
+                        <strong>Müalicə:</strong> Kemoterapi + İlik köçürülməsi
+                    </div>
+                    
+                    <div class="badge">
+                        <i class="fas fa-star"></i> 2 aydır mübarizə • 110.000 USD tələb olunur
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Xəbər Bölməsi (Atanın açıqlaması) -->
-        <section id="news" class="news-section">
-            <h2>📰 Atasından Açıqlama</h2>
-            <div class="news-card">
-                <p class="news-date">16 Fevral 2026</p>
-                <p>"Övladım 5 yaşlı Bağırzadə Yusif Əhməd oğlu B-ALL kəskin leykozdan əziyyət çəkir. 17.11.2025-ci il tarixdə bu diaqnoz təsdiqləndi. 2 aydır İstanbul şəhəri Acıbadem Altunizade xəstəxanasında müalicə alır. Hal-hazırda müalicəni davam etdirmək üçün maddi vəziyyətim çox pisdir. Müalicənin aylıq tutarı və ilik köçürülmə əməliyyatı üçün tələb olunan məbləğ 110 min dollardır. Övladımın dil qüsuru var və danışa bilmir. Bir ata kimi hamıdan bu çətin yolda bizə kömək etmələrini xahiş edirəm."</p>
-                <p style="margin-top: 1rem; font-weight: 600;">— Əhməd Bağırzadə (Yusifin atası)</p>
-            </div>
-        </section>
-
-        <!-- Qalereya Bölməsi -->
-        <section id="gallery" class="gallery-section">
-            <h2>📸 Balaca Yusifin Həyatı Mübarizəsi</h2>
-            <div class="gallery-grid">
+        <!-- GALLERY SECTION -->
+        <section id="gallery">
+            <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 2rem; color: white;">📸 Həyat Mübarizəsi</h2>
+            
+            <div class="grid-3">
                 <div class="gallery-item">
-                    <img src="yusif1.jpeg" alt="Yusif xəstəxanada">
+                    <img src="yusif1.jpeg" alt="Xəstəxana" onerror="this.src='https://via.placeholder.com/300x300?text=Yusif'">
                     <p>🏥 Acıbadem xəstəxanasında müalicə</p>
                 </div>
+                
                 <div class="gallery-item">
-                    <img src="yusif2.jpeg" alt="Yusif">
+                    <img src="yusif2.jpeg" alt="Yusif" onerror="this.src='https://via.placeholder.com/300x300?text=Yusif'">
                     <p>👶 Yusif - 5 yaş</p>
                 </div>
+                
                 <div class="gallery-item">
-                    <img src="yusif3.jpeg" alt="Müalicə">
+                    <img src="yusif3.jpeg" alt="Müalicə" onerror="this.src='https://via.placeholder.com/300x300?text=Kemoterapi'">
                     <p>💉 Kemoterapi prosesi</p>
                 </div>
+                
                 <div class="gallery-item">
-                    <img src="yusif4.jpeg" alt="İstanbul">
+                    <img src="yusif4.jpeg" alt="İstanbul" onerror="this.src='https://via.placeholder.com/300x300?text=Istanbul'">
                     <p>🇹🇷 İstanbulda müalicə günləri</p>
                 </div>
+                
                 <div class="gallery-item">
-                    <img src="yusif5.jpeg" alt="Həkim nəzarəti">
+                    <img src="yusif5.jpeg" alt="Həkim" onerror="this.src='https://via.placeholder.com/300x300?text=Hekim'">
                     <p>👨‍⚕️ Həkim nəzarətində</p>
                 </div>
+                
                 <div class="gallery-item">
-                    <img src="yusif6.jpeg" alt="Ümid">
+                    <img src="yusif6.jpeg" alt="Ümid" onerror="this.src='https://via.placeholder.com/300x300?text=Umid'">
                     <p>✨ Ümid dolu gözlər</p>
                 </div>
             </div>
         </section>
 
-        <!-- Sosial Media Bölməsi -->
-        <section id="social" class="social-section">
-            <h2>🌐 Sosial Media Hesabları</h2>
-            <p style="color: #5f6368; margin-bottom: 2rem;">Yusifin müalicə prosesini izləyin və dəstək olun</p>
-            <div class="social-links">
-                <a href="https://instagram.com/yusif.ucun.yardim" class="social-link instagram" target="_blank">
-                    <i>📷</i>
+        <!-- SOCIAL MEDIA SECTION -->
+        <section id="social" style="background: white; border-radius: 40px; padding: 3rem;">
+            <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 1rem;">🌐 Sosial Media</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #666;">Yusifin müalicə prosesini izləyin və dəstək olun</p>
+            
+            <div class="social-grid">
+                <a href="https://instagram.com/yusif.ucun.yardim" class="social-card instagram" target="_blank">
+                    <i class="fab fa-instagram"></i>
                     <span>Instagram</span>
                     <small>@yusif.ucun.yardim</small>
                 </a>
                 
-                <a href="https://tiktok.com/@yusife_destek_ol" class="social-link tiktok" target="_blank">
-                    <i>🎵</i>
+                <a href="https://tiktok.com/@yusife_destek_ol" class="social-card tiktok" target="_blank">
+                    <i class="fab fa-tiktok"></i>
                     <span>TikTok</span>
                     <small>@yusife_destek_ol</small>
                 </a>
                 
-                <a href="https://wa.me/994554819388" class="social-link whatsapp" target="_blank">
-                    <i>💬</i>
+                <a href="https://wa.me/994554819388" class="social-card whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
                     <span>WhatsApp</span>
                     <small>+994 55 481 93 88</small>
                 </a>
                 
-                <a href="tel:+905079405799" class="social-link telefon" target="_blank">
-                    <i>📞</i>
+                <a href="tel:+905079405799" class="social-card phone" target="_blank">
+                    <i class="fas fa-phone-alt"></i>
                     <span>Telefon</span>
                     <small>+90 507 940 57 99</small>
                 </a>
             </div>
         </section>
 
-        <!-- Xəstəlik Haqqında Bölmə -->
-        <section id="disease" class="disease-section">
-            <h2>🏥 Xəstəlik Haqqında Məlumat</h2>
-            <div class="disease-info">
+        <!-- DISEASE SECTION -->
+        <section id="disease" style="background: white; border-radius: 40px; padding: 3rem;">
+            <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 2rem;">🏥 Xəstəlik Haqqında</h2>
+            
+            <div class="grid-3">
                 <div class="disease-card">
-                    <h3>🔬 B-ALL Nədir?</h3>
-                    <p>B-ALL (B-hüceyrəli kəskin limfoblastik leykoz) - qan hüceyrələrinin sümük iliyində nəzarətsiz çoxalması ilə xarakterizə olunan ağır bir xəstəlikdir.</p>
+                    <h3><i class="fas fa-dna" style="color: var(--primary);"></i> B-ALL Nədir?</h3>
+                    <p style="margin-bottom: 1rem;">B-ALL (B-hüceyrəli kəskin limfoblastik leykoz) - qan hüceyrələrinin sümük iliyində nəzarətsiz çoxalması ilə xarakterizə olunan ağır bir xəstəlikdir.</p>
                     <ul class="disease-list">
                         <li><strong>Diaqnoz:</strong> 17 Noyabr 2025</li>
                         <li><strong>Müalicə:</strong> Kemoterapi + İlik köçürülməsi</li>
@@ -775,18 +730,18 @@
                 </div>
 
                 <div class="disease-card">
-                    <h3>📊 Müalicə Xərcləri</h3>
+                    <h3><i class="fas fa-chart-line" style="color: var(--primary);"></i> Müalicə Xərcləri</h3>
                     <ul class="disease-list">
                         <li><strong>Tani paketi:</strong> 3,500 USD</li>
                         <li><strong>Kemoterapi (30 gün):</strong> 12,000 USD</li>
                         <li><strong>Allojenik nakil:</strong> 65,000 USD</li>
                         <li><strong>Əlavə xərclər:</strong> 29,500 USD</li>
-                        <li><strong>Ümumi tələb:</strong> 110,000 USD</li>
+                        <li><strong style="color: var(--primary);">Ümumi tələb:</strong> 110,000 USD</li>
                     </ul>
                 </div>
 
                 <div class="disease-card">
-                    <h3>🏥 Xəstəxana Məlumatı</h3>
+                    <h3><i class="fas fa-hospital" style="color: var(--primary);"></i> Xəstəxana</h3>
                     <ul class="disease-list">
                         <li><strong>Xəstəxana:</strong> Acıbadem Altunizade</li>
                         <li><strong>Ünvan:</strong> Altunizade, Üsküdar/İstanbul</li>
@@ -797,107 +752,110 @@
             </div>
         </section>
 
-        <!-- Kart Məlumatları Bölməsi -->
-        <section id="cards" class="card-section">
-            <h2>💳 Kömək Üçün Bank Məlumatları</h2>
+        <!-- CARDS SECTION -->
+        <section id="cards" style="background: white; border-radius: 40px; padding: 3rem;">
+            <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 2rem;">💳 Kömək Üçün Bank Məlumatları</h2>
             
-            <!-- Kartlar -->
-            <div class="card-container">
-                <!-- Kapital Bank (Azərbaycan) -->
-                <div class="credit-card" style="background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);" onclick="copyCardNumber('4169738840346021')">
-                    <div class="card-chip"></div>
-                    <div class="card-number">4169 7388 4034 6021</div>
-                    <div class="card-details">
-                        <div class="card-holder">
-                            <small>Kart Sahibi</small>
-                            ƏHMƏD BAĞIRZADƏ
-                        </div>
-                        <div class="card-expiry">
-                            <small>Bank</small>
-                            KAPITAL BANK
+            <div class="grid-3">
+                <!-- Kapital Bank -->
+                <div class="credit-card" onclick="copyCardNumber('4169738840346021')" style="background: linear-gradient(135deg, #8B4513, #D2691E);">
+                    <div>
+                        <div class="card-chip"></div>
+                        <div class="card-number">4169 7388 4034 6021</div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <small>Kart Sahibi</small>
+                                <div style="font-weight: 700;">ƏHMƏD BAĞIRZADƏ</div>
+                            </div>
+                            <div style="font-size: 2rem; opacity: 0.5;">KB</div>
                         </div>
                     </div>
-                    <div class="card-logo">Kapital</div>
                 </div>
 
                 <!-- Türkiyə Kartı -->
-                <div class="credit-card" style="background: linear-gradient(135deg, #006400 0%, #228B22 100%);" onclick="copyCardNumber('TR090006701000000090191991')">
-                    <div class="card-chip"></div>
-                    <div class="card-number">TR09 0006 7010 0000 0090 1919 91</div>
-                    <div class="card-details">
-                        <div class="card-holder">
-                            <small>Alıcı</small>
-                            HAKAN PATLAK
-                        </div>
-                        <div class="card-expiry">
-                            <small>Bank</small>
-                            TÜRKİYE
+                <div class="credit-card" onclick="copyCardNumber('TR090006701000000090191991')" style="background: linear-gradient(135deg, #006400, #228B22);">
+                    <div>
+                        <div class="card-chip"></div>
+                        <div class="card-number">TR09 0006 7010 0000 0090 1919 91</div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <small>Alıcı</small>
+                                <div style="font-weight: 700;">HAKAN PATLAK</div>
+                            </div>
+                            <div style="font-size: 2rem; opacity: 0.5;">TR</div>
                         </div>
                     </div>
-                    <div class="card-logo">TR</div>
                 </div>
 
                 <!-- Sberbank -->
-                <div class="credit-card" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);" onclick="copyCardNumber('9021373751')">
-                    <div class="card-chip"></div>
-                    <div class="card-number">9021 3737 51</div>
-                    <div class="card-details">
-                        <div class="card-holder">
-                            <small>Alıcı</small>
-                            NASİRZADƏ RAHİD
-                        </div>
-                        <div class="card-expiry">
-                            <small>Bank</small>
-                            СБЕРБАНК
+                <div class="credit-card" onclick="copyCardNumber('9021373751')" style="background: linear-gradient(135deg, #1e3c72, #2a5298);">
+                    <div>
+                        <div class="card-chip"></div>
+                        <div class="card-number">9021 3737 51</div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <small>Alıcı</small>
+                                <div style="font-weight: 700;">NASİRZADƏ RAHİD</div>
+                            </div>
+                            <div style="font-size: 2rem; opacity: 0.5;">RU</div>
                         </div>
                     </div>
-                    <div class="card-logo">RU</div>
                 </div>
             </div>
 
-            <!-- Bank Köçürmə Məlumatları (Detallı) -->
+            <!-- Bank Details -->
             <div class="bank-info">
-                <h3>🏦 Bütün Bank Məlumatları</h3>
+                <h3 style="font-size: 2rem; margin-bottom: 1.5rem;">📋 Bütün Məlumatlar</h3>
                 
                 <div class="bank-item">
-                    <strong>🇦🇿 Kapital Bank:</strong>
+                    <strong><i class="fas fa-credit-card"></i> Kapital Bank:</strong>
                     <span>4169 7388 4034 6021</span>
                     <button class="copy-btn" onclick="copyText('4169738840346021', this)">Kopyala</button>
                 </div>
                 
-                
                 <div class="bank-item">
-                    <strong>🇹🇷 Türkiyə IBAN:</strong>
-                    <span>09 0006 7010 0000 0090 1919 91</span>
+                    <strong><i class="fas fa-university"></i> Türkiyə IBAN:</strong>
+                    <span>TR09 0006 7010 0000 0090 1919 91</span>
                     <button class="copy-btn" onclick="copyText('TR090006701000000090191991', this)">Kopyala</button>
                 </div>
                 
-                
                 <div class="bank-item">
-                    <strong>🇷🇺 Сбербанк:</strong>
+                    <strong><i class="fas fa-credit-card"></i> Sberbank:</strong>
                     <span>9021 3737 51</span>
                     <button class="copy-btn" onclick="copyText('9021373751', this)">Kopyala</button>
                 </div>
                 
-                
                 <div class="bank-item">
-                    <strong>📞 WhatsApp:</strong>
+                    <strong><i class="fab fa-whatsapp"></i> WhatsApp:</strong>
                     <span>+994 55 481 93 88 (atası)</span>
                     <button class="copy-btn" onclick="copyText('+994554819388', this)">Kopyala</button>
                 </div>
                 
                 <div class="bank-item">
-                    <strong>📞 Telefon (TR):</strong>
+                    <strong><i class="fas fa-phone"></i> Telefon (TR):</strong>
                     <span>+90 507 940 57 99</span>
                     <button class="copy-btn" onclick="copyText('+905079405799', this)">Kopyala</button>
                 </div>
             </div>
         </section>
-    </div>
 
-    <!-- JavaScript -->
-    <script>
-        // Kart nömrəsini kopyalama
-        function copyCardNumber(cardNumber) {
-            navigator.clipboard.writeText(cardNumber);
-            alert('Kart nömrəsi kopyalandı: ' +
+        <!-- NEWS SECTION -->
+        <section id="news" style="background: white; border-radius: 40px; padding: 3rem;">
+            <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 2rem;">📰 Atasından Açıqlama</h2>
+            
+            <div class="news-card">
+                <div class="news-date">
+                    <i class="far fa-calendar-alt"></i> 16 Fevral 2026
+                </div>
+                <p class="news-text">
+                    "Övladım 5 yaşlı Bağırzadə Yusif Əhməd oğlu B-ALL kəskin leykozdan əziyyət çəkir. 
+                    17.11.2025-ci il tarixdə bu diaqnoz təsdiqləndi. 2 aydır İstanbul şəhəri Acıbadem Altunizade 
+                    xəstəxanasında müalicə alır. Hal-hazırda müalicəni davam etdirmək üçün maddi vəziyyətim çox 
+                    pisdir. Müalicənin aylıq tutarı və ilik köçürülmə əməliyyatı üçün tələb olunan məbləğ 
+                    110 min dollardır. Övladımın dil qüsuru var və danışa bilmir. Bir ata kimi hamıdan bu
